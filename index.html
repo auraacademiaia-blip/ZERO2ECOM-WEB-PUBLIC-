@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zero2ecom — De cero a tu primera tienda online</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23141328'/%3E%3Cg transform='skewX(-8) translate(6,0)'%3E%3Cpolygon fill='%23E3A567' points='22,28 30,20 78,20 78,35 55,64 78,64 78,72 70,80 22,80 22,65 45,36 22,36'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08090C;
+    --panel:#13151B;
+    --panel-2:#15181F;
+    --line:rgba(255,255,255,.09);
+    --cyan:#2FD8EA;
+    --cyan-line:rgba(47,216,234,.4);
+    --cyan-soft:rgba(47,216,234,.1);
+    --red:#FF6259;
+    --red-line:rgba(255,98,89,.4);
+    --red-soft:rgba(255,98,89,.1);
+    --gold:#C87533;
+    --gold-2:#E3A567;
+    --white:#F4F5F8;
+    --gray:#9DA2B2;
+    --gray-2:#C7CADA;
+    --blue-a:#5CC2FA;
+    --blue-b:#2E6FD9;
+    --green-a:#3BE383;
+    --green-b:#0FAE55;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--white);
+    font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Poppins',sans-serif;letter-spacing:-0.01em;margin:0;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  button{font-family:inherit;cursor:pointer;}
+  a:focus-visible, button:focus-visible, summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
+
+  /* ---------- fixed fx layers: grid + glow + sparks ---------- */
+  #fx-root{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .fx-grid{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(47,216,234,.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(47,216,234,.09) 1px, transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(120% 70% at 50% 0%, black 30%, transparent 85%);
+    mask-image:radial-gradient(120% 70% at 50% 0%, black 30%, transparent 85%);
+  }
+  .fx-glow{
+    position:absolute;inset:0;
+    background:radial-gradient(55% 38% at 50% 0%, rgba(47,150,140,.28), transparent 70%);
+  }
+  .fx-glow-2{
+    position:absolute;left:0;right:0;bottom:-10%;height:50%;
+    background:radial-gradient(50% 100% at 50% 100%, rgba(200,117,51,.14), transparent 70%);
+  }
+  #fx-particles{position:absolute;inset:0;}
+  .spark{position:absolute;border-radius:50%;animation:bob ease-in-out infinite, twinkle ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translate(0,0);}50%{transform:translate(6px,-16px);}}
+  @keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:.95;}}
+
+  #page{position:relative;z-index:1;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(8,9,12,.72);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .logo{display:flex;align-items:center;gap:11px;}
+  .logo-badge{
+    width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Poppins',sans-serif;font-weight:700;font-size:12.5px;color:var(--gold-2);
+    background:rgba(200,117,51,.08);flex:none;
+  }
+  .logo-text b{font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;display:block;color:var(--white);}
+  .logo-text span{font-size:10.5px;color:var(--gray);display:block;margin-top:1px;}
+  .logo-mark{width:19px;height:19px;display:block;}
+  .about-mark{width:40%;height:40%;position:relative;}
+  .navlinks{display:flex;gap:30px;align-items:center;}
+  .navlinks a{font-size:14px;text-decoration:none;color:var(--gray-2);font-weight:500;}
+  .navlinks a:hover{color:#fff;}
+  .nav-cta{
+    background:linear-gradient(135deg,var(--blue-a),var(--blue-b));color:#07131F;
+    padding:10px 20px;font-size:13.5px;font-weight:700;border-radius:100px;text-decoration:none;
+    box-shadow:0 8px 20px -8px rgba(56,150,248,.6);
+  }
+  @media (max-width:860px){ .navlinks a:not(.nav-cta){display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:78px 0 60px;text-align:center;position:relative;}
+  .hero-badge{
+    width:60px;height:60px;border-radius:50%;border:1.5px solid var(--gold);margin:0 auto 22px;
+    display:flex;align-items:center;justify-content:center;background:rgba(200,117,51,.07);
+    font-family:'Poppins',sans-serif;font-weight:700;font-size:19px;color:var(--gold-2);
+    box-shadow:0 0 30px -8px rgba(200,117,51,.5);
+  }
+  .hero-kicker{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);margin-bottom:18px;}
+  h1.headline{
+    font-size:clamp(29px,4.8vw,48px);line-height:1.18;font-weight:800;
+    max-width:760px;margin:0 auto;color:var(--white);
+  }
+  h1.headline .accent{color:var(--gold-2);display:block;}
+  .hero .sub{max-width:540px;margin:22px auto 0;font-size:16.5px;line-height:1.65;color:var(--gray-2);}
+
+  .hero-ctas{display:flex;flex-direction:column;gap:14px;max-width:400px;margin:34px auto 0;}
+  .btn{
+    border:none;border-radius:100px;padding:17px 26px;font-family:'Poppins',sans-serif;
+    font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;
+    text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;
+    transition:transform .18s ease, box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-blue{
+    background:linear-gradient(135deg,var(--blue-a),var(--blue-b));color:#07131F;
+    box-shadow:0 0 0 1px rgba(92,194,250,.4), 0 14px 30px -12px rgba(56,150,248,.65), 0 0 26px -4px rgba(56,150,248,.4);
+  }
+  .btn-green{
+    background:linear-gradient(135deg,var(--green-a),var(--green-b));color:#06280F;
+    box-shadow:0 0 0 1px rgba(59,227,131,.4), 0 14px 30px -12px rgba(15,174,85,.6), 0 0 26px -4px rgba(59,227,131,.35);
+  }
+  .btn-outline{
+    background:transparent;color:var(--gold-2);border:1.5px solid var(--gold);
+    padding:15.5px 26px;
+  }
+  .btn-outline:hover{background:rgba(200,117,51,.1);}
+  .btn svg{width:17px;height:17px;flex:none;}
+
+  .hero-meta{margin-top:28px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--gray);}
+  .hero-meta span{display:flex;align-items:center;gap:7px;}
+  .hero-meta .chk{color:var(--cyan);font-weight:700;}
+
+  /* ---------- stats ---------- */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);}
+  @media (max-width:760px){ .stats .wrap{grid-template-columns:repeat(2,1fr);} }
+  .stat{padding:28px 20px;border-left:1px solid var(--line);text-align:center;}
+  .stat:first-child{border-left:none;}
+  @media (max-width:760px){ .stat:nth-child(odd){border-left:none;} .stat{border-top:1px solid var(--line);} .stat:nth-child(-n+2){border-top:none;} }
+  .stat .num{font-family:'Poppins',sans-serif;font-size:26px;font-weight:700;color:var(--cyan);}
+  .stat .lbl{font-size:12px;color:var(--gray);margin-top:6px;}
+
+  /* ---------- sections ---------- */
+  section{padding:92px 0;position:relative;}
+  .head-center{max-width:600px;margin:0 auto 46px;text-align:center;}
+  .head-center h2{font-size:clamp(24px,3.2vw,34px);font-weight:700;line-height:1.2;color:var(--white);}
+  .head-center p{margin-top:14px;font-size:15.5px;color:var(--gray-2);line-height:1.6;}
+
+  /* pain */
+  .pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media (max-width:860px){ .pain-grid{grid-template-columns:1fr;} }
+  .pain-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;}
+  .pain-card h3{font-size:17px;font-weight:600;line-height:1.35;color:var(--white);}
+  .pain-card p{margin-top:10px;font-size:14px;color:var(--gray-2);line-height:1.6;}
+
+  /* process */
+  .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);}
+  @media (max-width:860px){ .process-grid{grid-template-columns:1fr;} }
+  .process-step{padding:30px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .process-grid .process-step:last-child{border-right:none;}
+  @media (max-width:860px){ .process-step{border-right:none;} }
+  .process-step .pnum{font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;color:var(--gold-2);}
+  .process-step h3{margin-top:12px;font-size:19px;font-weight:600;color:var(--white);}
+  .process-step p{margin-top:10px;font-size:14px;color:var(--gray-2);line-height:1.6;}
+
+  /* whom */
+  .whom-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media (max-width:760px){ .whom-grid{grid-template-columns:1fr;} }
+  .whom-card{border-radius:18px;padding:30px 26px;background:var(--panel);}
+  .whom-card.yes{border:1px solid var(--cyan-line);box-shadow:0 25px 60px -35px rgba(47,216,234,.5), inset 0 0 40px -30px rgba(47,216,234,.4);}
+  .whom-card.no{border:1px solid var(--red-line);box-shadow:0 25px 60px -35px rgba(255,98,89,.4), inset 0 0 40px -30px rgba(255,98,89,.35);}
+  .whom-title{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+  .whom-title .circ{
+    width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    flex:none;font-size:14px;font-weight:700;
+  }
+  .whom-card.yes .circ{border:1.5px solid var(--cyan);color:var(--cyan);}
+  .whom-card.no .circ{border:1.5px solid var(--red);color:var(--red);}
+  .whom-title span{font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;}
+  .whom-card.yes .whom-title span{color:var(--cyan);}
+  .whom-card.no .whom-title span{color:var(--red);}
+  .whom-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;}
+  .whom-card li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:var(--gray-2);}
+  .whom-card li .ico{flex:none;font-size:14px;font-weight:700;margin-top:1px;}
+  .whom-card.yes li .ico{color:var(--cyan);}
+  .whom-card.no li .ico{color:var(--red);}
+
+  /* about */
+  .about{display:grid;grid-template-columns:.75fr 1.25fr;gap:50px;align-items:center;}
+  @media (max-width:860px){ .about{grid-template-columns:1fr;gap:32px;} }
+  .about-badge{
+    aspect-ratio:1/1;border-radius:20px;background:var(--panel);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  }
+  .about-badge::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(80% 80% at 30% 20%, rgba(200,117,51,.25), transparent 60%);
+  }
+  .about-badge .mono{font-family:'Poppins',sans-serif;font-weight:700;font-size:46px;color:var(--gold-2);position:relative;}
+  .about h2{font-size:clamp(23px,3vw,30px);font-weight:700;color:var(--white);}
+  .about p{margin-top:15px;font-size:15px;line-height:1.7;color:var(--gray-2);}
+  .about-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px;}
+  .about-tags span{font-size:12px;font-weight:600;background:var(--cyan-soft);color:var(--cyan);padding:7px 13px;border-radius:100px;border:1px solid var(--cyan-line);}
+
+  /* modules */
+  .modules{background:var(--panel-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .module-list{border-top:1px solid var(--line);max-width:820px;margin:0 auto;}
+  .module{display:grid;grid-template-columns:48px 1fr 100px;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);}
+  @media (max-width:640px){ .module{grid-template-columns:32px 1fr;} .module .mtag{display:none;} }
+  .module .midx{font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;color:var(--gold-2);}
+  .module .mtitle{font-family:'Poppins',sans-serif;font-size:16.5px;font-weight:600;color:var(--white);}
+  .module .mdesc{font-size:13px;color:var(--gray);margin-top:4px;line-height:1.5;}
+  .module .mtag{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan);border:1px solid var(--cyan-line);padding:5px 9px;border-radius:100px;text-align:center;justify-self:end;}
+
+  /* testimonials */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media (max-width:900px){ .testi-grid{grid-template-columns:1fr;} }
+  .testi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;}
+  .testi .stars{color:var(--gold-2);font-size:13px;letter-spacing:2px;}
+  .testi p{font-size:14.5px;line-height:1.6;color:var(--gray-2);margin:0;flex:1;}
+  .testi-who{display:flex;align-items:center;gap:11px;}
+  .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue-a),var(--blue-b));color:#07131F;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;flex:none;}
+  .testi-who .name{font-size:13px;font-weight:600;color:var(--white);}
+  .testi-who .role{font-size:11.5px;color:var(--gray);}
+
+  /* pricing */
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch;}
+  @media (max-width:940px){ .pricing-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto;} }
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 24px;display:flex;flex-direction:column;position:relative;}
+  .plan.featured{border:1px solid var(--cyan-line);box-shadow:0 30px 60px -30px rgba(47,216,234,.5), inset 0 0 50px -35px rgba(47,216,234,.5);}
+  .plan-badge{position:absolute;top:-12px;left:24px;background:linear-gradient(135deg,var(--blue-a),var(--blue-b));color:#07131F;font-size:11px;font-weight:700;padding:6px 12px;border-radius:100px;}
+  .plan-name{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gray);}
+  .plan-price{font-family:'Poppins',sans-serif;font-size:34px;font-weight:700;margin-top:10px;color:var(--white);}
+  .plan-price span{font-size:13px;font-weight:500;color:var(--gray);font-family:'Inter';}
+  .plan-sub{font-size:12.5px;color:var(--gray);margin-top:4px;}
+  .plan-features{list-style:none;margin:22px 0 26px;padding:0;display:flex;flex-direction:column;gap:12px;flex:1;}
+  .plan-features li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--gray-2);line-height:1.4;}
+  .plan-features li .chk{color:var(--cyan);flex:none;font-weight:700;}
+  .btn-plan{display:block;text-align:center;width:100%;padding:13.5px;border-radius:100px;font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);color:var(--white);transition:all .2s;}
+  .btn-plan:hover{border-color:var(--gray);}
+  .plan.featured .btn-plan{background:linear-gradient(135deg,var(--blue-a),var(--blue-b));border:none;color:#07131F;box-shadow:0 10px 24px -10px rgba(56,150,248,.6);}
+  .pricing-note{text-align:center;margin-top:30px;font-size:13px;color:var(--gray);}
+
+  /* faq */
+  .faq-list{border-top:1px solid var(--line);max-width:760px;margin:0 auto;}
+  details{border-bottom:1px solid var(--line);padding:20px 0;}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;color:var(--white);}
+  summary::-webkit-details-marker{display:none;}
+  summary .plus{font-size:19px;color:var(--gold-2);transition:transform .25s ease;flex:none;}
+  details[open] summary .plus{transform:rotate(45deg);}
+  details p{margin:13px 0 2px;font-size:14.5px;line-height:1.6;color:var(--gray-2);}
+
+  /* final */
+  .final{text-align:center;}
+  .final h2{font-size:clamp(25px,3.6vw,36px);font-weight:700;max-width:600px;margin:0 auto;line-height:1.2;color:var(--white);}
+  .final p{margin:16px auto 30px;max-width:480px;color:var(--gray-2);font-size:15.5px;}
+  .final .btn{max-width:340px;margin:0 auto;}
+  .final-note{margin-top:18px;font-size:12.5px;color:var(--gray);}
+
+  /* footer */
+  footer{background:var(--panel-2);border-top:1px solid var(--line);padding:44px 0 90px;}
+  .foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:26px;padding-bottom:26px;border-bottom:1px solid var(--line);}
+  .foot-logo{display:flex;align-items:center;gap:10px;}
+  .foot-logo b{font-family:'Poppins',sans-serif;font-weight:700;font-size:16.5px;color:#fff;display:block;}
+  .foot-logo span{font-size:11px;color:var(--gray);display:block;margin-top:2px;}
+  .foot-links{display:flex;gap:24px;flex-wrap:wrap;font-size:13.5px;}
+  .foot-links a{text-decoration:none;color:var(--gray-2);}
+  .foot-links a:hover{color:#fff;}
+  .foot-bottom{padding-top:22px;font-size:11.5px;color:var(--gray);line-height:1.7;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  .foot-bottom .disclaimer{max-width:620px;}
+  .foot-legal{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);}
+  .foot-legal a{font-size:12px;text-decoration:none;color:var(--gray);}
+  .foot-legal a:hover{color:var(--gray-2);}
+
+  /* floating buttons */
+  .fab{
+    position:fixed;z-index:80;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    text-decoration:none;transition:transform .2s ease;
+  }
+  .fab:hover{transform:scale(1.06);}
+  .fab-wa{
+    bottom:22px;left:22px;width:56px;height:56px;
+    background:linear-gradient(135deg,var(--green-a),var(--green-b));
+    box-shadow:0 0 0 6px rgba(59,227,131,.14), 0 14px 30px -10px rgba(15,174,85,.6);
+  }
+  .fab-wa svg{width:26px;height:26px;fill:#062712;}
+  .fab-chat{
+    bottom:22px;right:22px;width:56px;height:56px;background:var(--panel);
+    border:1.5px solid var(--cyan-line);
+    box-shadow:0 0 0 6px rgba(47,216,234,.1), 0 14px 30px -10px rgba(0,0,0,.6);
+  }
+  .fab-chat svg{width:23px;height:23px;stroke:var(--cyan);}
+  @media (max-width:480px){ .fab{width:50px;height:50px;} .fab-wa svg{width:23px;height:23px;} }
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="fx-root">
+  <div class="fx-glow"></div>
+  <div class="fx-glow-2"></div>
+  <div class="fx-grid"></div>
+  <div id="fx-particles"></div>
+</div>
+
+<div id="page">
+
+<header>
+  <nav class="wrap">
+    <div class="logo">
+      <div class="logo-badge"><svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="navZ" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#A85A20"/><stop offset="100%" stop-color="#F3C089"/></linearGradient></defs><g transform="skewX(-8) translate(6,0)"><polygon fill="url(#navZ)" points="22,28 30,20 78,20 78,35 55,64 78,64 78,72 70,80 22,80 22,65 45,36 22,36"/></g></svg></div>
+      <div class="logo-text"><b>zero2ecom</b><span>Curso de dropshipping con Shopify</span></div>
+    </div>
+    <div class="navlinks">
+      <a href="#modulos">Curso</a>
+      <a href="#para-quien">Para quién es</a>
+      <a href="#precio">Precios</a>
+      <a href="#faq">Preguntas</a>
+      <a class="nav-cta" href="#precio">Empieza ahora</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-badge reveal">Z2</div>
+      <div class="hero-kicker reveal">Curso online · Shopify + Dropshipping</div>
+      <h1 class="headline reveal">Quieres montar tu tienda online.<span class="accent">Ahora necesitas un sistema que la haga vender.</span></h1>
+      <p class="sub reveal">Curso de dropshipping con Shopify para montar tu tienda, elegir productos con potencial real y conseguir tus primeras ventas — sin tecnicismos ni promesas de dinero fácil.</p>
+
+      <div class="hero-ctas reveal">
+        <a href="https://t.me/zero2ecomoficial" target="_blank" rel="noopener" class="btn btn-blue">Empieza el curso
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="https://wa.me/34694923938?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20zero2ecom" target="_blank" rel="noopener" class="btn btn-green">
+          <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.2 8.7 3.2 15.7c0 2.6.8 5 2.1 7L3 29l6.5-2.2c1.9 1 4.1 1.6 6.5 1.6 7 0 12.8-5.7 12.8-12.7C28.8 8.7 23 3 16 3zm0 23.2c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-4 1.3 1.3-3.9-.3-.4c-1.1-1.8-1.8-3.8-1.8-6 0-6 4.9-11 11-11s11 4.9 11 11-4.9 11-11 11zm6-8.2c-.3-.2-1.9-1-2.2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2.2 3.4 5.4 4.7.7.3 1.3.5 1.8.7.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+          Escríbenos por WhatsApp
+        </a>
+        <a href="#modulos" class="btn btn-outline">Ver el temario completo →</a>
+      </div>
+
+      <div class="hero-meta">
+        <span><span class="chk">✓</span> Sin experiencia previa</span>
+        <span><span class="chk">✓</span> 100% en español</span>
+        <span><span class="chk">✓</span> Desde 20 €</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><div class="num">+1.200</div><div class="lbl">Alumnos inscritos</div></div>
+      <div class="stat"><div class="num">8</div><div class="lbl">Módulos prácticos</div></div>
+      <div class="stat"><div class="num">40+</div><div class="lbl">Lecciones en video</div></div>
+      <div class="stat"><div class="num">20 €</div><div class="lbl">Desde este precio</div></div>
+    </div>
+  </div>
+
+  <!-- PAIN POINTS -->
+  <section>
+    <div class="wrap">
+      <div class="head-center reveal">
+        <h2>¿Te suena alguna de estas situaciones?</h2>
+      </div>
+      <div class="pain-grid">
+        <div class="pain-card reveal">
+          <h3>Tienes ganas, pero no sabes por dónde empezar</h3>
+          <p>Has oído hablar del dropshipping, pero entre elegir plataforma, nicho y proveedor, no sabes cuál es el primer paso real.</p>
+        </div>
+        <div class="pain-card reveal">
+          <h3>Has visto mil tutoriales y sigues sin lanzar nada</h3>
+          <p>Cada video te da una pieza distinta del rompecabezas. Te falta un orden claro que conecte todo, de principio a fin.</p>
+        </div>
+        <div class="pain-card reveal">
+          <h3>No sabes qué producto vender ni con qué proveedor</h3>
+          <p>Eliges productos a ciegas, sin un método para validar si realmente tienen demanda antes de invertir tiempo y dinero.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="head-center reveal">
+        <h2>Mi método: sin rodeos</h2>
+        <p>Tres pasos para pasar de cero a tu primera venta</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <div class="pnum">01</div>
+          <h3>Fundamentos</h3>
+          <p>Entiendes cómo funciona el ecommerce y eliges tu nicho con criterio, sin adivinar ni copiar a ciegas.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="pnum">02</div>
+          <h3>Tienda</h3>
+          <p>Montamos tu tienda en Shopify paso a paso: diseño, productos y pagos, lista para recibir tu primer pedido.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="pnum">03</div>
+          <h3>Ventas</h3>
+          <p>Activas tráfico, gestionas tus primeros pedidos y aprendes a escalar lo que funciona sin perder la cabeza.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR WHOM -->
+  <section id="para-quien">
+    <div class="wrap">
+      <div class="head-center reveal">
+        <h2>¿Es esto para ti?</h2>
+        <p>Trabajamos con un perfil muy concreto de alumno. Quiero ser honesto contigo antes de que te apuntes.</p>
+      </div>
+      <div class="whom-grid">
+        <div class="whom-card yes reveal">
+          <div class="whom-title"><div class="circ">✓</div><span>Esto es para ti si...</span></div>
+          <ul>
+            <li><span class="ico">✓</span>Quieres generar un ingreso extra por internet, aunque no sepas nada de ecommerce.</li>
+            <li><span class="ico">✓</span>Puedes dedicarle unas horas por semana de forma constante.</li>
+            <li><span class="ico">✓</span>Prefieres seguir un sistema paso a paso en lugar de improvisar.</li>
+            <li><span class="ico">✓</span>Valoras la honestidad por encima de las promesas fáciles.</li>
+          </ul>
+        </div>
+        <div class="whom-card no reveal">
+          <div class="whom-title"><div class="circ">✕</div><span>Esto no es para ti si...</span></div>
+          <ul>
+            <li><span class="ico">✕</span>Buscas resultados garantizados sin ningún proceso ni esfuerzo.</li>
+            <li><span class="ico">✕</span>Esperas triplicar tus ingresos en 30 días.</li>
+            <li><span class="ico">✕</span>No tienes tiempo ni disposición para aplicar lo que aprendes.</li>
+            <li><span class="ico">✕</span>Buscas una fórmula mágica en lugar de un sistema real.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="wrap about">
+      <div class="about-badge reveal"><svg class="about-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="aboutZ" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#A85A20"/><stop offset="100%" stop-color="#F3C089"/></linearGradient></defs><g transform="skewX(-8) translate(6,0)"><polygon fill="url(#aboutZ)" points="22,28 30,20 78,20 78,35 55,64 78,64 78,72 70,80 22,80 22,65 45,36 22,36"/></g></svg></div>
+      <div class="reveal">
+        <h2>Detrás de zero2ecom</h2>
+        <p>Llevamos años montando y asesorando tiendas de dropshipping en Shopify. Este curso es el resumen de todo lo que nos hubiese gustado saber cuando empezamos: sin tecnicismos, sin relleno y sin promesas de dinero fácil.</p>
+        <p>No vendemos humo. Compartimos exactamente el sistema que usamos para lanzar tiendas que venden, paso a paso, para que puedas aplicarlo aunque nunca hayas vendido nada online.</p>
+        <div class="about-tags">
+          <span>Shopify</span><span>Dropshipping</span><span>Marketing digital</span><span>100% en español</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES -->
+  <section class="modules" id="modulos">
+    <div class="wrap">
+      <div class="head-center reveal">
+        <h2>Todo lo que necesitas, en el orden en el que lo necesitas</h2>
+        <p>Cada módulo se apoya en el anterior: primero la base, luego la tienda, después las ventas.</p>
+      </div>
+      <div class="module-list">
+        <div class="module reveal">
+          <div class="midx">01</div>
+          <div><div class="mtitle">Fundamentos del ecommerce</div><div class="mdesc">Cómo funciona el dropshipping, modelos de negocio y elección de nicho rentable.</div></div>
+          <div class="mtag">Base</div>
+        </div>
+        <div class="module reveal">
+          <div class="midx">02</div>
+          <div><div class="mtitle">Tu tienda en Shopify, paso a paso</div><div class="mdesc">Configuración completa de la plataforma, dominio, pagos y ajustes esenciales.</div></div>
+          <div class="mtag">Setup</div>
+        </div>
+        <div class="module reveal">
+          <div class="midx">03</div>
+          <div><div class="mtitle">Productos ganadores</div><div class="mdesc">Cómo investigar, validar y elegir productos con demanda real antes de invertir.</div></div>
+          <div class="mtag">Producto</div>
+        </div>
+        <div class="module reveal">
+          <div class="midx">04</div>
+          <div><div class="mtitle">Proveedores y logística</div><div class="mdesc">Cómo elegir proveedores confiables y entender los tiempos de envío.</div></div>
+          <div class="mtag">Operación</div>
+        </div>
+        <div class="module reveal">
+          <div class="midx">05</div>
+          <div><div class="mtitle">Diseño que convierte</div><div class="mdesc">Estructura de tienda, fichas de producto y elementos que generan confianza.</div></div>
+          <div class="mtag">Diseño</div>
+        </div>
+        <div class="module reveal">
+          <div class="midx">06</div>
+          <div><div class="mtitle">Marketing y anuncios</div><div class="mdesc">Fundamentos de Meta Ads y TikTok Ads para llevar tráfico a tu tienda.</div></div>
+          <div class="mtag">Tráfico</div>
+        </div>
+        <div class="module reveal">
+          <div class="midx">07</div>
+          <div><div class="mtitle">Pedidos y atención al cliente</div><div class="mdesc">Gestión de pedidos, devoluciones y comunicación que fideliza clientes.</div></div>
+          <div class="mtag">Cliente</div>
+        </div>
+        <div class="module reveal">
+          <div class="midx">08</div>
+          <div><div class="mtitle">Escalar y automatizar</div><div class="mdesc">Cómo reinvertir, delegar tareas y preparar tu negocio para crecer.</div></div>
+          <div class="mtag">Crecimiento</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="wrap">
+      <div class="head-center reveal">
+        <h2>Historias reales, ritmos distintos</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <p>"Nunca había montado nada online. El curso me llevó de la mano desde crear la tienda hasta entender cómo elegir un producto sin adivinar."</p>
+          <div class="testi-who"><div class="avatar">M</div><div><div class="name">Marina R.</div><div class="role">Alumna · Módulo 8</div></div></div>
+        </div>
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <p>"Lo que más valoro es el orden: cada módulo tenía sentido con el anterior. No sentí que me faltara información en ningún paso."</p>
+          <div class="testi-who"><div class="avatar">D</div><div><div class="name">Diego A.</div><div class="role">Alumno · Módulo 6</div></div></div>
+        </div>
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <p>"Empecé sin saber qué era un proveedor de dropshipping. Hoy tengo mi tienda montada y entiendo cada parte del proceso."</p>
+          <div class="testi-who"><div class="avatar">C</div><div><div class="name">Camila S.</div><div class="role">Alumna · Módulo 8</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="precio">
+    <div class="wrap">
+      <div class="head-center reveal">
+        <h2>Tres formas de empezar, un mismo destino</h2>
+        <p>Elige entre pago único o suscripción mensual. Sin permanencia, cancela cuando quieras en el plan de membresía.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="plan reveal">
+          <div class="plan-name">Básico</div>
+          <div class="plan-price">20 €<span> pago único</span></div>
+          <div class="plan-sub">Ideal para empezar sin compromiso</div>
+          <ul class="plan-features">
+            <li><span class="chk">✓</span>Módulos 1 a 4: fundamentos, Shopify, productos y proveedores</li>
+            <li><span class="chk">✓</span>Acceso al contenido durante 6 meses</li>
+            <li><span class="chk">✓</span>Plantilla de elección de nicho</li>
+            <li><span class="chk">✓</span>Soporte por email</li>
+          </ul>
+          <a href="https://wa.me/34694923938?text=Hola%2C%20quiero%20apuntarme%20al%20plan%20B%C3%A1sico%20(20%E2%82%AC)%20de%20zero2ecom" target="_blank" rel="noopener" class="btn-plan">Elegir Básico</a>
+        </div>
+        <div class="plan featured reveal">
+          <div class="plan-badge">Más elegido</div>
+          <div class="plan-name">Completo</div>
+          <div class="plan-price">29,99 €<span> pago único</span></div>
+          <div class="plan-sub">El curso entero, para siempre</div>
+          <ul class="plan-features">
+            <li><span class="chk">✓</span>Los 8 módulos completos + 40 lecciones en video</li>
+            <li><span class="chk">✓</span>Todas las plantillas y checklists</li>
+            <li><span class="chk">✓</span>Acceso de por vida y futuras actualizaciones</li>
+            <li><span class="chk">✓</span>Soporte prioritario por email</li>
+          </ul>
+          <a href="https://wa.me/34694923938?text=Hola%2C%20quiero%20apuntarme%20al%20plan%20Completo%20(29%2C99%E2%82%AC)%20de%20zero2ecom" target="_blank" rel="noopener" class="btn-plan">Elegir Completo</a>
+        </div>
+        <div class="plan reveal">
+          <div class="plan-name">Membresía</div>
+          <div class="plan-price">9 €<span> / mes</span></div>
+          <div class="plan-sub">Acompañamiento continuo</div>
+          <ul class="plan-features">
+            <li><span class="chk">✓</span>Todo el contenido del plan Completo</li>
+            <li><span class="chk">✓</span>Nuevas lecciones y actualizaciones cada mes</li>
+            <li><span class="chk">✓</span>Comunidad privada de alumnos</li>
+            <li><span class="chk">✓</span>Sesión mensual de preguntas en directo</li>
+            <li><span class="chk">✓</span>Cancela cuando quieras</li>
+          </ul>
+          <a href="https://wa.me/34694923938?text=Hola%2C%20quiero%20apuntarme%20a%20la%20Membres%C3%ADa%20(9%E2%82%AC%2Fmes)%20de%20zero2ecom" target="_blank" rel="noopener" class="btn-plan">Elegir Membresía</a>
+        </div>
+      </div>
+      <div class="pricing-note">Pagos procesados de forma segura · Sin permanencia en la membresía</div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="head-center reveal">
+        <h2>Todo lo que necesitas saber antes de apuntarte</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary>¿Necesito experiencia previa en ecommerce? <span class="plus">+</span></summary>
+          <p>No. El curso empieza desde cero, explicando cada concepto antes de usarlo. Si sabes navegar por internet, puedes seguirlo.</p>
+        </details>
+        <details>
+          <summary>¿Qué diferencia hay entre los tres planes? <span class="plus">+</span></summary>
+          <p>El plan Básico da acceso a los primeros módulos por 6 meses. El plan Completo desbloquea los 8 módulos de por vida. La Membresía incluye todo el contenido más actualizaciones, comunidad y sesiones en directo cada mes.</p>
+        </details>
+        <details>
+          <summary>¿Me van a prometer resultados garantizados? <span class="plus">+</span></summary>
+          <p>No. No podemos garantizar resultados: dependen de tu esfuerzo, tu mercado y las decisiones que tomes. Te damos un sistema claro y probado, no promesas vacías.</p>
+        </details>
+        <details>
+          <summary>¿Puedo cancelar la membresía cuando quiera? <span class="plus">+</span></summary>
+          <p>Sí. La membresía de 9 €/mes no tiene permanencia: puedes cancelarla en cualquier momento desde tu cuenta.</p>
+        </details>
+        <details>
+          <summary>¿En qué formato está el curso? <span class="plus">+</span></summary>
+          <p>Videolecciones cortas y directas al grano, más plantillas descargables que puedes usar en tu propia tienda.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="wrap">
+      <h2>Tu tienda no se va a montar sola.</h2>
+      <p>Elige tu plan y empieza hoy el camino de cero a tu primera venta, con un sistema claro en cada paso.</p>
+      <a href="#precio" class="btn btn-blue">Quiero mi acceso ahora
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <div class="final-note">🔒 Pago seguro · Sin promesas vacías, sistema real</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-logo">
+        <div class="logo-badge"><svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="footZ" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#A85A20"/><stop offset="100%" stop-color="#F3C089"/></linearGradient></defs><g transform="skewX(-8) translate(6,0)"><polygon fill="url(#footZ)" points="22,28 30,20 78,20 78,35 55,64 78,64 78,72 70,80 22,80 22,65 45,36 22,36"/></g></svg></div>
+        <div><b>zero2ecom</b><span>Curso de dropshipping con Shopify</span></div>
+      </div>
+      <div class="foot-links">
+        <a href="#modulos">Curso</a>
+        <a href="#para-quien">Para quién es</a>
+        <a href="#precio">Precios</a>
+        <a href="#faq">Preguntas</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="disclaimer">Los resultados varían según el esfuerzo individual, el mercado y las decisiones de cada alumno. No garantizamos ingresos ni resultados específicos.</div>
+      <div>© 2026 zero2ecom. Todos los derechos reservados.</div>
+    </div>
+    <div class="foot-legal">
+      <a href="terminos.html">Términos y condiciones</a>
+      <a href="privacidad.html">Política de privacidad</a>
+      <a href="devoluciones.html">Política de devoluciones</a>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /#page -->
+
+<a href="https://wa.me/34694923938?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20zero2ecom" target="_blank" rel="noopener" class="fab fab-wa" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.2 8.7 3.2 15.7c0 2.6.8 5 2.1 7L3 29l6.5-2.2c1.9 1 4.1 1.6 6.5 1.6 7 0 12.8-5.7 12.8-12.7C28.8 8.7 23 3 16 3zm0 23.2c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-4 1.3 1.3-3.9-.3-.4c-1.1-1.8-1.8-3.8-1.8-6 0-6 4.9-11 11-11s11 4.9 11 11-4.9 11-11 11zm6-8.2c-.3-.2-1.9-1-2.2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2.2 3.4 5.4 4.7.7.3 1.3.5 1.8.7.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+<a href="#faq" class="fab fab-chat" aria-label="Chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</a>
+
+<script>
+  // Generate floating sparks
+  const container = document.getElementById('fx-particles');
+  const colors = ['#2FD8EA','#2FD8EA','#2FD8EA','#E3A567'];
+  const count = window.innerWidth < 700 ? 22 : 38;
+  for(let i=0;i<count;i++){
+    const s = document.createElement('div');
+    s.className = 'spark';
+    const size = (Math.random()*2.4 + 1.4).toFixed(1);
+    const color = colors[Math.floor(Math.random()*colors.length)];
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.top = (Math.random()*100)+'%';
+    s.style.left = (Math.random()*100)+'%';
+    s.style.background = color;
+    s.style.boxShadow = '0 0 '+(size*3)+'px '+(size)+'px '+color+'55';
+    s.style.animationDuration = (3 + Math.random()*4)+'s, '+(2 + Math.random()*3)+'s';
+    s.style.animationDelay = (Math.random()*4)+'s, '+(Math.random()*4)+'s';
+    container.appendChild(s);
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  revealEls.forEach(el=>io.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('#faq details').forEach(d=>{
+    d.addEventListener('toggle', ()=>{
+      if(d.open){ document.querySelectorAll('#faq details').forEach(o=>{ if(o!==d) o.open=false; }); }
+    });
+  });
+</script>
+
+</body>
+</html>
